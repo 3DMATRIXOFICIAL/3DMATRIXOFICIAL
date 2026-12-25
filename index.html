@@ -3,74 +3,237 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#171226">
+  <meta name="theme-color" content="#07060d">
+  <meta name="description" content="3DMATRIX OFICIAL · Impresión 3D. Solicita tu presupuesto para piezas a medida, prototipos y fabricación en PLA, PETG o resina.">
   <title>3DMATRIX OFICIAL | Solicitar presupuesto</title>
+  <link rel="icon" href="logo.jpg" type="image/jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@500;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <canvas id="snow" aria-hidden="true"></canvas>
-  <main class="wrap">
-    <header class="brand">
-      <img class="brand-logo" src="logo.jpg" alt="Logo 3DMATRIX OFICIAL">
-      <div><h1>3DMATRIX <span>OFICIAL</span></h1><p>Impresión 3D · Solicita tu presupuesto</p></div>
-    </header>
+  <a class="skip-link" href="#presupuesto">Saltar al formulario</a>
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+  <button class="sensor-pill" id="sensorPill" type="button" hidden aria-pressed="false">
+    <span aria-hidden="true">◈</span> Activar sensor 3D
+  </button>
 
-    <section class="panel">
-      <h2>Cuéntanos qué necesitas</h2>
-      <p class="intro">Rellena los dos campos obligatorios y enviaremos tu solicitud directamente a nuestro Discord.</p>
-      <form id="orderForm">
-        <label for="name">Nombre <b class="required">Obligatorio</b></label>
-        <input id="name" name="name" type="text" autocomplete="name" placeholder="Tu nombre" required maxlength="80">
+  <header class="site-header">
+    <a class="brand" href="#inicio">
+      <img class="brand-logo" src="logo.jpg" alt="Logo 3DMATRIX OFICIAL" width="64" height="64">
+      <div>
+        <p class="brand-kicker">Estudio de fabricación</p>
+        <h1>3DMATRIX <span>OFICIAL</span></h1>
+        <p class="brand-tag">Impresión 3D · Solicita tu presupuesto</p>
+      </div>
+    </a>
+    <nav class="site-nav" aria-label="Secciones">
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#materiales">Materiales</a>
+      <a class="nav-cta" href="#presupuesto">Presupuesto</a>
+    </nav>
+  </header>
 
-        <label for="phone">Teléfono de contacto <b class="required">Obligatorio</b></label>
-        <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="Tu número de teléfono" required maxlength="30">
-
-        <label for="description">¿Qué quieres fabricar? <b class="required">Obligatorio</b></label>
-        <textarea id="description" name="description" rows="5" placeholder="Describe la pieza, idea o trabajo que necesitas..." required maxlength="1800"></textarea>
-
-        <div class="optional-title">Información adicional <span>Opcional</span></div>
-        <label for="dimensions">Medidas aproximadas</label>
-        <input id="dimensions" name="dimensions" type="text" placeholder="Ej.: 10 × 5 × 3 cm">
-
-        <label for="color">Color deseado</label>
-        <input id="color" name="color" type="text" placeholder="Ej.: negro, blanco, rojo...">
-
-        <label for="photos">Fotografías <span class="optional">Opcional · hasta 3 imágenes</span></label>
-        <input id="photos" name="photos" type="file" accept="image/*" multiple>
-        <small class="hint">Puedes adjuntar hasta 3 imágenes. Máximo 8 MB por imagen.</small>
-
-        <label class="consent"><input id="consent" type="checkbox" required> <span>Acepto que se utilicen estos datos para responder a mi solicitud.</span></label>
-        <button id="submitBtn" type="submit">ENVIAR PEDIDO</button>
-        <p id="status" class="status" role="status" aria-live="polite"></p>
-      </form>
-      <p class="privacy">Tus datos se enviarán al canal de pedidos de 3DMATRIX OFICIAL para poder responder a tu solicitud.</p>
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-copy reveal">
+        <p class="eyebrow">Impresión 3D de precisión</p>
+        <h2>Convierte tu idea en una pieza real.</h2>
+        <p class="hero-lead">Diseñamos y fabricamos piezas a medida, prototipos y recambios. Cuéntanos qué necesitas y te enviamos un presupuesto claro.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#presupuesto">Solicitar presupuesto</a>
+          <a class="btn btn-ghost" href="#como-funciona">Cómo funciona</a>
+        </div>
+        <ul class="hero-stats">
+          <li><strong>PLA · PETG · Resina</strong><span>Materiales de taller</span></li>
+          <li><strong>Hasta 3 fotos</strong><span>Adjunta referencias</span></li>
+          <li><strong>Respuesta directa</strong><span>Pedido vía Discord</span></li>
+        </ul>
+      </div>
+      <div class="hero-visual reveal" aria-hidden="true">
+        <div class="hero-orbit"></div>
+        <canvas id="heroCanvas" width="520" height="520"></canvas>
+        <p class="hero-visual-label">NÚCLEO DE IMPRESIÓN · CAPA A CAPA</p>
+      </div>
     </section>
-    <footer>© 3DMATRIX OFICIAL</footer>
+
+    <section class="section" id="como-funciona">
+      <div class="section-head reveal">
+        <p class="eyebrow">Proceso</p>
+        <h2>Cómo funciona</h2>
+        <p>Tres pasos para pasar de la idea a la pieza fabricada.</p>
+      </div>
+      <ol class="steps">
+        <li class="glass-card tilt-card reveal">
+          <span class="step-index">01</span>
+          <h3>Cuéntanos tu idea</h3>
+          <p>Describe la pieza, las medidas aproximadas y, si puedes, adjunta fotos o el enlace al archivo 3D.</p>
+        </li>
+        <li class="glass-card tilt-card reveal">
+          <span class="step-index">02</span>
+          <h3>Preparamos el presupuesto</h3>
+          <p>Revisamos material, tiempo de impresión y acabado. Te contactamos por teléfono para confirmar los detalles.</p>
+        </li>
+        <li class="glass-card tilt-card reveal">
+          <span class="step-index">03</span>
+          <h3>Fabricamos tu pieza</h3>
+          <p>Imprimimos, revisamos y dejamos lista tu pieza a medida, prototipo o recambio.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section" id="materiales">
+      <div class="section-head reveal">
+        <p class="eyebrow">Capacidades</p>
+        <h2>Materiales y trabajos</h2>
+        <p>Un taller preparado para prototipos, piezas funcionales y encargos personalizados.</p>
+      </div>
+      <div class="cap-grid">
+        <article class="glass-card tilt-card reveal">
+          <span class="cap-icon" aria-hidden="true">PLA</span>
+          <h3>PLA</h3>
+          <p>Ideal para figuras, maquetas y piezas decorativas con buen acabado visual y amplia gama de colores.</p>
+        </article>
+        <article class="glass-card tilt-card reveal">
+          <span class="cap-icon" aria-hidden="true">PETG</span>
+          <h3>PETG</h3>
+          <p>Más resistente y flexible. Perfecto para piezas de uso diario, soportes y componentes funcionales.</p>
+        </article>
+        <article class="glass-card tilt-card reveal">
+          <span class="cap-icon" aria-hidden="true">SLA</span>
+          <h3>Resina</h3>
+          <p>Detalle fino para miniaturas, prototipos de alta precisión y superficies con acabado más suave.</p>
+        </article>
+        <article class="glass-card tilt-card reveal">
+          <span class="cap-icon" aria-hidden="true">⌀</span>
+          <h3>Piezas a medida</h3>
+          <p>Recambios, carcasas, adaptadores y encargos únicos fabricados según tus medidas o referencias.</p>
+        </article>
+        <article class="glass-card tilt-card reveal">
+          <span class="cap-icon" aria-hidden="true">△</span>
+          <h3>Prototipos</h3>
+          <p>Itera rápido: valida forma, encaje y ergonomía antes de producir la versión definitiva.</p>
+        </article>
+        <article class="glass-card tilt-card reveal">
+          <span class="cap-icon" aria-hidden="true">▣</span>
+          <h3>Archivo o idea</h3>
+          <p>Puedes partir de un modelo de MakerWorld, Printables, Thingiverse o de un simple boceto.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section form-section" id="presupuesto">
+      <div class="panel glass-card reveal">
+        <div class="section-head">
+          <p class="eyebrow">Pedido</p>
+          <h2>Cuéntanos qué necesitas</h2>
+          <p class="intro">Rellena los tres campos obligatorios, acepta el uso de datos y enviaremos tu solicitud directamente a nuestro Discord.</p>
+        </div>
+        <form id="orderForm" novalidate>
+          <div class="field">
+            <label for="name">Nombre <b class="required">Obligatorio</b></label>
+            <input id="name" name="name" type="text" autocomplete="name" placeholder="Tu nombre" required maxlength="80">
+          </div>
+
+          <div class="field">
+            <label for="phone">Teléfono de contacto <b class="required">Obligatorio</b></label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="Tu número de teléfono" required maxlength="30">
+          </div>
+
+          <div class="field">
+            <label for="description">¿Qué quieres fabricar? <b class="required">Obligatorio</b></label>
+            <textarea id="description" name="description" rows="6" placeholder="Describe la pieza, idea o trabajo que necesitas..." required maxlength="1800"></textarea>
+            <div class="field-meta">
+              <small class="hint">Incluye uso, material preferido o cualquier detalle útil.</small>
+              <small class="char-count" id="descCount">0 / 1800</small>
+            </div>
+          </div>
+
+          <div class="optional-title">Información adicional <span>Opcional</span></div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="dimensions">Medidas aproximadas</label>
+              <input id="dimensions" name="dimensions" type="text" placeholder="Ej.: 10 × 5 × 3 cm" maxlength="120">
+            </div>
+            <div class="field">
+              <label for="color">Color deseado</label>
+              <input id="color" name="color" type="text" placeholder="Ej.: negro, blanco, rojo..." maxlength="80">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="modelLink">Enlace al archivo 3D <span class="optional">Opcional</span></label>
+            <input id="modelLink" name="modelLink" type="url" inputmode="url" placeholder="MakerWorld, Printables, Thingiverse, Google Drive..." maxlength="500">
+            <small class="hint">Pega un enlace http o https si ya tienes el modelo.</small>
+          </div>
+
+          <div class="field">
+            <label for="photos">Fotografías <span class="optional">Opcional · hasta 3 imágenes</span></label>
+            <label class="dropzone" for="photos" id="dropzone">
+              <input id="photos" name="photos" type="file" accept="image/*" multiple>
+              <span class="dropzone-title">Arrastra imágenes o pulsa para seleccionar</span>
+              <span class="dropzone-sub">Hasta 3 fotografías · máximo 8 MB cada una</span>
+            </label>
+            <ul class="preview-list" id="previewList" hidden></ul>
+          </div>
+
+          <label class="consent">
+            <input id="consent" type="checkbox" required>
+            <span>Acepto que se utilicen estos datos para responder a mi solicitud. Campo obligatorio.</span>
+          </label>
+
+          <button class="btn btn-primary btn-submit" id="submitBtn" type="submit">
+            <span class="btn-label">ENVIAR PEDIDO</span>
+            <span class="btn-glow" aria-hidden="true"></span>
+          </button>
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+        </form>
+        <p class="privacy">Tus datos se enviarán al canal de pedidos de 3DMATRIX OFICIAL para poder responder a tu solicitud. <a href="privacy.html">Privacidad</a></p>
+      </div>
+    </section>
   </main>
 
-  <aside class="music-player" aria-label="Reproductor de música">
-    <div class="music-icon">♫</div>
-    <div class="music-info">
-      <strong>3DMATRIX MUSIC</strong>
-      <span>Música de fondo · YouTube</span>
+  <footer class="site-footer">
+    <img src="logo.jpg" alt="" width="36" height="36">
+    <p>© 3DMATRIX OFICIAL · Impresión 3D · Solicita tu presupuesto</p>
+  </footer>
+
+  <aside class="music-player" id="musicPlayer" aria-label="Reproductor de música 3DMATRIX MUSIC">
+    <div class="music-bar">
+      <div class="music-icon" aria-hidden="true">
+        <span class="eq"><i></i><i></i><i></i></span>
+      </div>
+      <div class="music-info">
+        <strong>3DMATRIX MUSIC</strong>
+        <span id="musicState">Iniciando audio…</span>
+      </div>
+      <div class="music-controls">
+        <button class="music-btn" id="musicPlay" type="button" aria-label="Pausar música">❚❚</button>
+        <button class="music-btn" id="musicMute" type="button" aria-label="Silenciar música">🔊</button>
+        <button class="music-btn" id="musicExpand" type="button" aria-expanded="false" aria-controls="youtubeFrame" aria-label="Expandir reproductor">▴</button>
+      </div>
     </div>
-    <button class="music-toggle" id="musicToggle" type="button" aria-label="Mostrar u ocultar reproductor">MÚSICA</button>
-    <div class="youtube-frame" id="youtubeFrame" hidden>
+    <div class="youtube-frame is-collapsed" id="youtubeFrame">
       <iframe
         id="youtubeMusic"
         title="Música de fondo de 3DMATRIX OFICIAL"
         width="280"
         height="158"
-        src="https://www.youtube-nocookie.com/embed/AmBBSd6CWcs?enablejsapi=1&loop=1&playlist=AmBBSd6CWcs&controls=1&rel=0"
-        allow="encrypted-media; picture-in-picture"
+        src="https://www.youtube-nocookie.com/embed/AmBBSd6CWcs?enablejsapi=1&amp;autoplay=1&amp;loop=1&amp;playlist=AmBBSd6CWcs&amp;controls=1&amp;rel=0&amp;playsinline=1"
+        allow="autoplay; encrypted-media; picture-in-picture"
         referrerpolicy="strict-origin-when-cross-origin"
         allowfullscreen>
       </iframe>
-      <p>La reproducción comienza cuando pulses play. El bucle depende de la disponibilidad del vídeo en YouTube.</p>
+      <p>Bucle de YouTube. El audio puede requerir un primer toque en algunos navegadores.</p>
     </div>
   </aside>
 
   <script src="config.js"></script>
   <script src="script.js"></script>
+  <script src="https://www.youtube.com/iframe_api"></script>
 </body>
 </html>

@@ -1,12 +1,32 @@
 # 3DMATRIX OFICIAL
 
-Website statico de solicitudes de presupuestos con logo y nieve animada.
+Sitio estático de solicitud de presupuestos de impresión 3D, listo para GitHub Pages (sin paso de compilación).
+
+## Publicación
 
 1. Sube todos estos archivos a un repositorio GitHub.
-2. En GitHub Pages, activa Pages desde la rama principal y carpeta raíz.
-3. Despliega `worker.js` como Worker en Cloudflare.
-4. En el Worker configura los secrets/variables `DISCORD_WEBHOOK_URL` (secret) y `ALLOWED_ORIGIN` (p.ej. `https://usuario.github.io`, solo origen, sin ruta).
-5. Copia la URL del Worker y reemplaza `PEGA_AQUI_LA_URL_DE_TU_WORKER` en `script.js`.
-6. Revisa y completa `privacy.html` antes de publicar.
+2. En GitHub Pages, activa Pages desde la rama principal y la carpeta raíz.
+3. Revisa y completa `privacy.html` antes de publicar.
 
-No publiques la URL del webhook de Discord en GitHub. Este ejemplo no incluye CAPTCHA ni limitación avanzada de solicitudes; considera añadir protección anti-spam.
+Los recursos usan rutas relativas (`style.css`, `script.js`, `config.js`, `logo.jpg`).
+
+## Configuración
+
+1. Abre `config.js`.
+2. Pega la URL de un webhook **nuevo** de Discord.
+3. No publiques un webhook antiguo o compartido: cualquiera que inspeccione el sitio podrá verlo.
+
+GitHub Pages es estático. Si el envío falla por CORS o quieres ocultar el webhook, hace falta un intermediario de servidor (por ejemplo `worker.js` en Cloudflare).
+
+## Formulario
+
+- Obligatorios: nombre, teléfono, descripción y consentimiento.
+- Opcionales: medidas, color, enlace al archivo 3D y hasta 3 fotografías (máximo 8 MB cada una).
+- La descripción viaja en `embed.description` de Discord para no recortarla a 1024 caracteres.
+
+## Música y fondo
+
+- Reproductor `3DMATRIX MUSIC` con el embed de YouTube `AmBBSd6CWcs`.
+- El fondo incluye una rejilla futurista y copos de nieve luminosos.
+- En el móvil, los copos reaccionan al sensor de inclinación/gravedad. En iPhone puede hacer falta pulsar **Activar sensor 3D**.
+- En escritorio, el ratón genera un viento/parallax suave.

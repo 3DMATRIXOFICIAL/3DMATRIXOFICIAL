@@ -1,11 +1,12 @@
 3DMATRIX OFICIAL - FORMULARIO, LOGO, MÚSICA Y ENVÍO A DISCORD
 
 ARCHIVOS:
-- index.html: formulario
-- style.css: diseño morado y nieve
-- script.js: validación y envío del pedido
+- index.html: página principal
+- style.css: diseño futurista
+- script.js: formulario, fondo, sensor 3D y música
 - config.js: configuración del webhook
 - logo.jpg: logotipo original de 3DMATRIX OFICIAL
+- privacy.html: aviso de privacidad
 
 IMPORTANTE SOBRE EL WEBHOOK:
 El webhook que se compartió en el chat debe considerarse comprometido. Elimínalo
@@ -18,8 +19,8 @@ CONFIGURACIÓN:
 4. Espera a que GitHub Pages publique los cambios y prueba un pedido.
 
 CAMPOS:
-Obligatorios: nombre, teléfono y descripción.
-Opcionales: medidas, color y hasta 3 fotografías (máximo 8 MB cada una).
+Obligatorios: nombre, teléfono, descripción y consentimiento.
+Opcionales: medidas, color, enlace al archivo 3D y hasta 3 fotografías (máximo 8 MB cada una).
 
 LIMITACIÓN Y SEGURIDAD:
 GitHub Pages es estático. La URL del webhook incluida en config.js será pública
@@ -35,10 +36,14 @@ Antes de publicar, añade una política de privacidad adecuada y asegúrate de t
 una base legítima para recoger y tratar los teléfonos y mensajes de los clientes.
 No solicites datos innecesarios.
 
-
 REPRODUCTOR DE YOUTUBE:
-La web incluye un reproductor plegable para el vídeo facilitado por el propietario.
-La reproducción no comienza automáticamente: el visitante pulsa play en YouTube.
-El reproductor está configurado con loop=1 y playlist=el mismo ID, que es el
-parámetro requerido por YouTube para repetir un vídeo individual. La repetición
-puede depender de restricciones, disponibilidad, edad o derechos del vídeo.
+La web incluye el reproductor 3DMATRIX MUSIC con el vídeo facilitado por el propietario.
+Intenta autoplay al entrar. Si el navegador bloquea el audio, empieza en silencio
+y se activa con la primera interacción. El visitante puede pausar, silenciar y
+expandir el reproductor.
+El embed usa enablejsapi=1, loop=1 y playlist=AmBBSd6CWcs.
+
+FONDO Y SENSOR 3D:
+Hay copos de nieve futuristas sobre la rejilla animada. En Android el sensor de
+inclinación se activa al cargar. En iPhone, el primer toque o el botón
+"Activar sensor 3D" pide permiso. En escritorio el ratón mueve el viento.
